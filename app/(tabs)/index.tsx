@@ -1,13 +1,7 @@
 import React from "react";
-import {
-  FlatList,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View
-} from "react-native";
+import { FlatList, StyleSheet, View } from "react-native";
+import UserItem from "../UserItem";
 
-// Data giống bên Android
 const users = [
   { id: "1", name: "Kim Ngan", location: "Vung Tau" },
   { id: "2", name: "Minh Phuong", location: "Ho Chi Minh" },
@@ -16,42 +10,26 @@ const users = [
 
 export default function App() {
 
-  // render từng item (giống Adapter)
-  const renderItem = ({ item }: { item: { id: string; name: string; location: string } }) => (
-    <TouchableOpacity
-      style={styles.item}
-      onPress={() => alert(item.name)}
-    >
-      {/* Avatar */}
-      <View style={styles.avatar}>
-        <Text style={styles.avatarText}>
-          {item.name.charAt(0)}
-        </Text>
-      </View>
-
-      {/* Info */}
-      <View>
-        <Text style={styles.name}>{item.name}</Text>
-        <Text style={styles.location}>
-          from {item.location}
-        </Text>
-      </View>
-    </TouchableOpacity>
-  );
+  const handlePress = (item: any) => {
+    alert(item.name);
+  };
 
   return (
-    <View style={styles.container}>
+    <View style={{ flex: 1 }}>
 
-      {/* Header */}
-      <Text style={styles.header}>
-        Custom Adapter
-      </Text>
-
-      {/* List */}
       <FlatList
         data={users}
         keyExtractor={(item) => item.id}
-        renderItem={renderItem}
+
+        // 👉 giống ViewHolder
+        renderItem={({ item }) => (
+          <UserItem item={item} onPress={handlePress} />
+        )}
+
+        // 🔥 tối ưu thêm
+        initialNumToRender={5}
+        maxToRenderPerBatch={5}
+        windowSize={5}
       />
 
     </View>
