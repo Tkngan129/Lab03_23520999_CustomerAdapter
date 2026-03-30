@@ -1,98 +1,114 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from "react";
+import {
+  FlatList,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View
+} from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+// Data giống bên Android
+const users = [
+  { id: "1", name: "Kim Ngan", location: "Vung Tau" },
+  { id: "2", name: "Minh Phuong", location: "Ho Chi Minh" },
+  { id: "3", name: "Thao Vy", location: "Vinh Long" }
+];
 
-export default function HomeScreen() {
+export default function App() {
+
+  // render từng item (giống Adapter)
+  const renderItem = ({ item }: { item: { id: string; name: string; location: string } }) => (
+    <TouchableOpacity
+      style={styles.item}
+      onPress={() => alert(item.name)}
+    >
+      {/* Avatar */}
+      <View style={styles.avatar}>
+        <Text style={styles.avatarText}>
+          {item.name.charAt(0)}
+        </Text>
+      </View>
+
+      {/* Info */}
+      <View>
+        <Text style={styles.name}>{item.name}</Text>
+        <Text style={styles.location}>
+          from {item.location}
+        </Text>
+      </View>
+    </TouchableOpacity>
+  );
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={styles.container}>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      {/* Header */}
+      <Text style={styles.header}>
+        Custom Adapter
+      </Text>
+
+      {/* List */}
+      <FlatList
+        data={users}
+        keyExtractor={(item) => item.id}
+        renderItem={renderItem}
+      />
+
+    </View>
   );
 }
 
+
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    backgroundColor: "#FFEAF2",
+    paddingTop: 50
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+
+  header: {
+    fontSize: 22,
+    fontWeight: "bold",
+    textAlign: "center",
+    backgroundColor: "#FFB6C1",
+    color: "white",
+    padding: 20
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+
+  item: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#FFF5F8",
+    marginHorizontal: 10,
+    marginVertical: 6,
+    padding: 15,
+    borderRadius: 15
   },
+
+  avatar: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    backgroundColor: "#F48FB1",
+    justifyContent: "center",
+    alignItems: "center",
+    marginRight: 15
+  },
+
+  avatarText: {
+    color: "white",
+    fontWeight: "bold",
+    fontSize: 18
+  },
+
+  name: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: "#333"
+  },
+
+  location: {
+    fontSize: 13,
+    color: "#888"
+  }
 });
